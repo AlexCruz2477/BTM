@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎂 Marling 💗</title>
+
+<style>
+
+:root{
+--pink:#ff4da6;
+--pink2:#ff85c2;
+--dark:#120014;
+--glass:rgba(255,255,255,.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+overflow:hidden;
+font-family:'Segoe UI',sans-serif;
+background:
+radial-gradient(circle at top,#5c003f,#220022,#000);
+color:white;
+}
+
+/* ========= FONDO ========= */
+
+#bg{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-5;
+}
+
+/* estrellas */
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+opacity:.8;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;}
+to{opacity:1;}
+}
+
+/* corazones */
+
+.heart{
+position:absolute;
+animation:float linear infinite;
+opacity:.9;
+pointer-events:none;
+}
+
+@keyframes float{
+
+0%{
+transform:
+translateY(110vh)
+translateX(0)
+scale(.5)
+rotate(0deg);
+opacity:0;
+}
+
+15%{
+opacity:1;
+}
+
+100%{
+transform:
+translateY(-120vh)
+translateX(40px)
+scale(1.6)
+rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* partículas */
+
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+background:#ff99dd;
+border-radius:50%;
+opacity:.5;
+animation:particle 10s linear infinite;
+}
+
+@keyframes particle{
+
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* ========= SCREEN ========= */
+
+#screen{
+height:100vh;
+overflow-y:auto;
+padding:20px;
+animation:fade 2s;
+position:relative;
+z-index:2;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* ========= TITULOS ========= */
+
+.mainTitle{
+margin-top:18vh;
+font-size:75px;
+text-align:center;
+font-weight:bold;
+color:#ffb3dd;
+
+text-shadow:
+0 0 10px #ff4da6,
+0 0 20px #ff4da6,
+0 0 40px #ff66cc,
+0 0 70px #ff66cc;
+
+animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+
+}
+
+.subtitle{
+text-align:center;
+margin-top:20px;
+line-height:2;
+font-size:20px;
+opacity:.95;
+}
+
+/* ========= BOTONES ========= */
+
+button{
+width:100%;
+padding:16px;
+margin-top:14px;
+border:none;
+border-radius:20px;
+background:
+linear-gradient(180deg,#ff4da6,#cc2978);
+
+color:white;
+font-size:16px;
+font-weight:bold;
+
+box-shadow:
+0 8px 25px rgba(255,77,166,.4);
+
+transition:.35s;
+
+backdrop-filter:blur(10px);
+}
+
+button:hover{
+transform:scale(1.02);
+}
+
+button:active{
+transform:scale(.96);
+}
+
+/* ========= GLASS ========= */
+
+.glass{
+background:var(--glass);
+border:1px solid rgba(255,255,255,.12);
+backdrop-filter:blur(12px);
+padding:18px;
+border-radius:24px;
+margin-top:18px;
+}
+
+/* ========= TEXTO ========= */
+
+.text{
+white-space:pre-line;
+line-height:2;
+font-size:18px;
+animation:fade 1s;
+}
+
+/* cursor */
+
+.cursor{
+display:inline-block;
+width:10px;
+height:20px;
+background:#ff85c2;
+margin-left:4px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+/* ========= FOTO ========= */
+
+.slider{
+position:relative;
+height:460px;
+margin-top:20px;
+overflow:hidden;
+border-radius:25px;
+box-shadow:
+0 10px 35px rgba(0,0,0,.5);
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:1.5s;
+transform:scale(1.1);
+filter:brightness(.8);
+}
+
+.slide.active{
+opacity:1;
+transform:scale(1);
+filter:brightness(1);
+}
+
+/* ========= CARTA ========= */
+
+.paper{
+background:#fff0f7;
+color:#68143f;
+padding:22px;
+border-radius:22px;
+margin-top:20px;
+line-height:2.2;
+font-size:20px;
+font-family:cursive;
+box-shadow:
+0 12px 35px rgba(0,0,0,.45);
+
+animation:fade 1s;
+}
+
+/* ========= SOBRE ========= */
+
+.envelope{
+width:260px;
+height:170px;
+background:#ff66cc;
+margin:30px auto;
+position:relative;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 12px 30px rgba(0,0,0,.4);
+transition:.5s;
+}
+
+.envelope:hover{
+transform:scale(1.03);
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+left:0;
+right:0;
+top:0;
+margin:auto;
+
+width:0;
+height:0;
+
+border-left:130px solid transparent;
+border-right:130px solid transparent;
+border-bottom:85px solid #ff99dd;
+}
+
+/* ========= SECRETOS ========= */
+
+.secretContainer{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+margin-top:25px;
+}
+
+.secret{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:24px;
+text-align:center;
+font-size:40px;
+transition:.4s;
+cursor:pointer;
+}
+
+.secret:hover{
+transform:translateY(-6px) scale(1.03);
+}
+
+.secretText{
+display:none;
+font-size:15px;
+line-height:1.8;
+margin-top:15px;
+}
+
+/* ========= FINAL ========= */
+
+.final{
+margin-top:18vh;
+text-align:center;
+line-height:2.2;
+font-size:30px;
+animation:pulse 2.5s infinite;
+}
+
+/* ========= FRASES ========= */
+
+.floatingText{
+position:absolute;
+font-size:18px;
+opacity:.15;
+animation:floatingText 18s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatingText{
+
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:.2;
+}
+
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div id="screen"></div>
+
+<audio id="music" loop>
+<source src="cumple.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const screen=document.getElementById("screen");
+
+/* ========= ESTRELLAS ========= */
+
+for(let i=0;i<180;i++){
+
+const s=document.createElement("div");
+
+s.className="star";
+
+const size=Math.random()*3;
+
+s.style.width=size+"px";
+s.style.height=size+"px";
+
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDuration=
+(Math.random()*3+1)+"s";
+
+document.getElementById("bg").appendChild(s);
+
+}
+
+/* ========= CORAZONES ========= */
+
+setInterval(()=>{
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=Math.random()>.5?"💗":"💖";
+
+h.style.left=Math.random()*100+"%";
+
+h.style.fontSize=
+(Math.random()*30+15)+"px";
+
+h.style.animationDuration=
+(Math.random()*5+6)+"s";
+
+document.getElementById("bg").appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},12000);
+
+},240);
+
+/* ========= PARTICULAS ========= */
+
+for(let i=0;i<60;i++){
+
+const p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=Math.random()*100+"%";
+
+p.style.animationDuration=
+(Math.random()*10+8)+"s";
+
+p.style.animationDelay=
+Math.random()*10+"s";
+
+document.getElementById("bg").appendChild(p);
+
+}
+
+/* ========= FRASES ========= */
+
+const frases=[
+"💗 Feliz cumpleaños",
+"✨ Sos especial",
+"🌸 Gracias por existir",
+"💖 Mi amor",
+"🌙 Te quiero muchísimo"
+];
+
+setInterval(()=>{
+
+const t=document.createElement("div");
+
+t.className="floatingText";
+
+t.innerHTML=
+frases[Math.floor(Math.random()*frases.length)];
+
+t.style.left=Math.random()*100+"%";
+
+document.body.appendChild(t);
+
+setTimeout(()=>{
+t.remove();
+},18000);
+
+},3000);
+
+/* ========= ESCRIBIR ========= */
+
+function escribir(texto,callback){
+
+screen.innerHTML=
+`<div class="glass">
+<div class="text" id="typing"></div>
+</div>`;
+
+const typing=document.getElementById("typing");
+
+let i=0;
+
+function t(){
+
+if(i<texto.length){
+
+typing.innerHTML+=texto.charAt(i);
+
+i++;
+
+setTimeout(t,12);
+
+}else{
+
+typing.innerHTML+=
+`<span class="cursor"></span>`;
+
+if(callback) callback();
+
+}
+
+}
+
+t();
+
+}
+
+/* ========= START ========= */
+
+function start(){
+
+screen.innerHTML=`
+
+<div class="mainTitle">
+🎂 Marling 💗
+</div>
+
+<div class="subtitle">
+
+Hoy cumple años
+la niña más especial
+de mi vida ✨🥺💖
+
+</div>
+
+<br><br>
+
+<button onclick="enter()">
+💗 Entrar 💗
+</button>
+
+`;
+
+}
+
+/* ========= ENTER ========= */
+
+function enter(){
+
+const music=
+document.getElementById("music");
+
+music.volume=0;
+
+music.play().catch(()=>{
+alert("Toca otra vez 💗");
+});
+
+let v=0;
+
+const fade=setInterval(()=>{
+
+if(v<1){
+
+v+=0.05;
+music.volume=v;
+
+}else{
+
+clearInterval(fade);
+
+}
+
+},200);
+
+intro();
+
+}
+
+/* ========= INTRO ========= */
+
+function intro(){
+
+escribir(`✨ Hace 19 años…
+
+el mundo recibió a alguien especial 🌸
+
+Alguien con una sonrisa hermosa 💖
+
+con una forma de ser única 🥺
+
+y con una manera muy bonita
+de iluminar la vida de quienes la rodean ✨
+
+Y sinceramente…
+
+agradezco muchísimo
+que esa persona exista 💗
+
+Porque hoy…
+
+esa persona sos vos 🎂💖`,()=>{
+
+screen.innerHTML+=`
+
+<br><br>
+
+<button onclick="menu()">
+💗 Continuar 💗
+</button>
+
+`;
+
+});
+
+}
+
+/* ========= MENU ========= */
+
+function menu(){
+
+screen.innerHTML=`
+
+<h1 style="
+text-align:center;
+font-size:42px;
+">
+🎂 Feliz cumpleaños mi amor 💗
+</h1>
+
+<div class="glass">
+
+<p style="
+line-height:2;
+text-align:center;
+font-size:18px;
+">
+
+Hoy no solo cumple años alguien…
+
+Hoy cumple años
+una persona demasiado importante para mí ✨🥺💖
+
+</p>
+
+</div>
+
+<button onclick="mensaje()">
+💌 Un mensaje para vos
+</button>
+
+<button onclick="razones()">
+💖 Lo que amo de vos
+</button>
+
+
+
+<button onclick="secretos()">
+✨ Mensajes ocultos
+</button>
+
+<button onclick="universo()">
+🌌 Universo Marling
+</button>
+
+<button onclick="sobre()">
+💌 Carta secreta
+</button>
+
+<button onclick="final()">
+🌙 Final
+</button>
+
+`;
+
+}
+
+/* ========= VOLVER ========= */
+
+function volver(){
+
+screen.innerHTML+=`
+
+<br><br>
+
+<button onclick="menu()">
+💗 Volver 💗
+</button>
+
+`;
+
+}
+
+/* ========= MENSAJE ========= */
+
+function mensaje(){
+
+escribir(`🎂💗 Mi amor…
+
+Hoy cumple años
+una persona realmente increíble ✨🥺
+
+Y sinceramente…
+no sé si exista una forma perfecta
+de explicarte todo
+lo que significás para mí 💖
+
+Porque hay personas
+que llegan a la vida de uno…
+y simplemente cambian algo 🌸✨
+
+Y eso hiciste vos 💗
+
+Poco a poco
+te convertiste en alguien
+demasiado especial para mí 🥺
+
+Me gusta tu forma de ser…
+tu esencia…
+tu sonrisa…
+tu manera de existir ✨
+
+Me gusta cómo hacés
+que incluso los días normales
+se sientan más bonitos 💖🌙
+
+Y hoy…
+en tu cumpleaños 🎂
+
+solo quiero recordarte algo:
+
+merecés muchísimas cosas bonitas 🌸💗
+
+merecés sonreír muchísimo ✨
+
+merecés sentirte querida 🥺
+
+porque sinceramente…
+
+sos una persona increíble 💖`,()=>volver());
+
+}
+
+/* ========= RAZONES ========= */
+
+function razones(){
+
+escribir(`💖 Hay demasiadas cosas que amo de vos…
+
+Amo tu sonrisa 😊💗
+porque automáticamente
+me hace sentir mejor.
+
+Amo tus ojitos 🥺✨
+porque tienen algo demasiado lindo.
+
+Amo tu personalidad 🌸
+porque sos única.
+
+Amo hablar con vos 💖
+porque incluso las conversaciones simples
+terminan sintiéndose especiales.
+
+Amo cómo me hacés sentir ✨
+porque lográs transmitir tranquilidad.
+
+Pero sobre todo…
+
+amo que seas vos 💗🥺
+
+Porque sinceramente…
+no necesito que seas perfecta ✨
+
+solo necesito que seas Marling 💖🌸`,()=>volver());
+
+}
+
+
+
+
+/* ========= SECRETOS ========= */
+
+function secretos(){
+
+screen.innerHTML=`
+
+<h1 style="
+text-align:center;
+">
+💖 Toca los corazones
+</h1>
+
+<div class="secretContainer">
+
+<div class="secret"
+onclick="openSecret(this)">
+
+💗
+
+<div class="secretText">
+
+Sos una de las mejores cosas
+que me han pasado 🥺💖
+
+</div>
+
+</div>
+
+<div class="secret"
+onclick="openSecret(this)">
+
+✨
+
+<div class="secretText">
+
+Gracias por existir 🌸💗
+
+</div>
+
+</div>
+
+<div class="secret"
+onclick="openSecret(this)">
+
+🌙
+
+<div class="secretText">
+
+No quiero perderte nunca 🥺
+
+</div>
+
+</div>
+
+<div class="secret"
+onclick="openSecret(this)">
+
+🎂
+
+<div class="secretText">
+
+Tu cumpleaños merece ser hermoso 💖
+
+</div>
+
+</div>
+
+</div>
+
+<button onclick="menu()">
+💗 Volver 💗
+</button>
+
+`;
+
+}
+
+function openSecret(el){
+
+const text=
+el.querySelector(".secretText");
+
+text.style.display="block";
+
+}
+
+/* ========= UNIVERSO ========= */
+
+function universo(){
+
+screen.innerHTML=`
+
+<h1 style="
+text-align:center;
+font-size:45px;
+">
+🌌 Universo Marling 💗
+</h1>
+
+<div class="paper">
+
+✨ Entre millones de personas…
+
+mi vida terminó encontrándote 💖
+
+Y sinceramente…
+
+eso es algo
+que agradezco muchísimo 🥺
+
+Porque desde que apareciste,
+muchas cosas empezaron
+a sentirse distintas 🌸✨
+
+Los días comenzaron
+a sentirse más bonitos 💗
+
+Las sonrisas más reales 🥺
+
+Y los momentos más especiales 🌙✨
+
+Y aunque tal vez
+no lo diga siempre…
+
+quiero que sepas algo:
+
+sos demasiado importante para mí 💖
+
+Y honestamente…
+
+me encanta que seas vos 🌸✨🥺
+
+</div>
+
+<button onclick="menu()">
+💗 Volver 💗
+</button>
+
+`;
+
+}
+
+/* ========= SOBRE ========= */
+
+function sobre(){
+
+screen.innerHTML=`
+
+<h1 style="
+text-align:center;
+">
+💌 Hay algo para vos
+</h1>
+
+<div class="envelope"
+onclick="abrirCarta()"></div>
+
+<p style="
+text-align:center;
+line-height:2;
+">
+
+Tocá el sobre 💗
+
+</p>
+
+<button onclick="menu()">
+💗 Volver 💗
+</button>
+
+`;
+
+}
+
+/* ========= CARTA ========= */
+
+function abrirCarta(){
+
+screen.innerHTML=`
+
+<h1 style="
+text-align:center;
+">
+💌 Carta para mi amor
+</h1>
+
+<div class="paper">
+
+Mi amor… 💗
+
+Hoy cumple años
+una persona realmente increíble ✨🥺
+
+Y aunque probablemente
+ya te lo he dicho antes…
+
+quiero volver a decírtelo hoy 💖
+
+Gracias por existir 🌸
+
+Gracias por aparecer en mi vida ✨
+
+Gracias por cada momento,
+cada conversación,
+cada sonrisa 🥺💗
+
+Porque sinceramente…
+te convertiste en alguien
+demasiado especial para mí 💖
+
+Y aunque esto sea solo una página…
+
+cada palabra acá
+lleva sentimientos reales ✨🥺
+
+Feliz cumpleaños mi amor 🎂💗
+
+Espero que la vida
+siempre te regale
+muchísimas razones para sonreír 🌸✨
+
+Y sinceramente…
+
+espero seguir compartiendo
+muchísimos momentos con vos 💖🌙
+
+</div>
+
+<button onclick="menu()">
+💗 Volver 💗
+</button>
+
+`;
+
+}
+
+/* ========= FINAL ========= */
+
+function final(){
+
+screen.innerHTML=`
+
+<div class="final">
+
+🎂💗
+
+Feliz cumpleaños Marling ✨
+
+Gracias por existir 🥺💖
+
+Gracias por aparecer
+en mi vida 🌸
+
+Y gracias
+por convertirte
+en alguien tan importante para mí ✨
+
+Espero seguir compartiendo
+muchísimos momentos con vos 💗🌙
+
+Porque sinceramente…
+
+te volvería a elegir 💖
+
+</div>
+
+<br><br>
+
+<button onclick="menu()">
+💗 Volver 💗
+</button>
+
+`;
+
+}
+
+/* ========= START ========= */
+
+start();
+
+</script>
+
+</body>
+</html>
